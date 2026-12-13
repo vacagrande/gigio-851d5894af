@@ -1,0 +1,76 @@
+@font-face { font-family: 'UnifrakturMaguntia'; src: url(fuentes/UnifrakturMaguntia-normal-400-latin.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Old Standard TT'; src: url(fuentes/OldStandardTT-normal-400-latin.woff2) format('woff2'); font-display: swap; }
+
+:root {
+  --pared: #24170f;
+  --crema: #f1e6cc;
+  --madera-1: #8b5a2b;
+  --madera-2: #5c3a1b;
+  --laton-1: #e7c36a;
+  --laton-2: #9c7a2c;
+  --luz: rgba(255, 214, 140, .55);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #3a2618 0%, var(--pared) 55%, #150d08 100%) fixed;
+  color: var(--crema);
+  font-family: 'Old Standard TT', Georgia, serif;
+  padding: env(safe-area-inset-top) 0 calc(28px + env(safe-area-inset-bottom));
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cabecera { text-align: center; padding: 28px 16px 6px; }
+.cabecera h1 {
+  font-family: 'UnifrakturMaguntia', serif; font-weight: 400; margin: 0;
+  font-size: clamp(40px, 11vw, 72px); color: var(--crema);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .6);
+}
+.cabecera p { margin: 4px 0 0; text-transform: uppercase; letter-spacing: .3em; font-size: 12px; opacity: .75; }
+
+.estante {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  column-gap: 0; row-gap: 22px; max-width: 1100px; margin: 14px auto 0; padding: 0 10px;
+}
+
+.libro { position: relative; margin: 0; padding: 46px 14px 0; display: flex; flex-direction: column; align-items: center; }
+
+.lampara {
+  position: absolute; top: 8px; left: 50%; width: 46px; height: 14px; transform: translateX(-50%);
+  background: linear-gradient(var(--laton-1), var(--laton-2));
+  border-radius: 23px 23px 4px 4px; box-shadow: 0 1px 2px rgba(0, 0, 0, .6); z-index: 2;
+}
+.lampara::before {
+  content: ""; position: absolute; top: -8px; left: 50%; width: 3px; height: 9px; margin-left: -1.5px;
+  background: var(--laton-2);
+}
+.lampara::after {
+  content: ""; position: absolute; top: 12px; left: 50%; width: 200px; height: 270px; transform: translateX(-50%);
+  background: radial-gradient(ellipse 50% 62% at 50% 0%, var(--luz), rgba(255, 214, 140, .12) 55%, transparent 78%);
+  mix-blend-mode: screen; pointer-events: none; z-index: 3;
+}
+
+.tapa { display: block; width: 100%; position: relative; z-index: 1; transition: transform .2s ease; }
+.tapa img {
+  display: block; width: 100%; height: auto; border-radius: 2px; background: #f4efe3;
+  box-shadow: 0 10px 18px rgba(0, 0, 0, .55), 0 0 0 1px rgba(0, 0, 0, .25);
+}
+.tapa:active { transform: translateY(-4px) scale(1.02); }
+
+.repisa {
+  width: calc(100% + 28px); height: 14px; margin-top: -1px;
+  background: linear-gradient(var(--madera-1), var(--madera-2));
+  box-shadow: 0 7px 10px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .18);
+}
+
+figcaption { margin-top: 9px; text-align: center; font-size: 14px; line-height: 1.3; }
+figcaption span { font-size: 12.5px; opacity: .75; }
+
+.libro.hoy .tapa::after {
+  content: "HOY"; position: absolute; top: 10px; right: -6px;
+  background: #b3261e; color: #fff; font: 700 11px/1 system-ui, sans-serif; letter-spacing: .12em;
+  padding: 4px 10px; box-shadow: 0 2px 6px rgba(0, 0, 0, .5);
+}
+
+.vacio { grid-column: 1 / -1; text-align: center; opacity: .8; }
