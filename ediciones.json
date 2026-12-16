@@ -1,6 +1,13 @@
 {
- "actualizado": "2026-12-15",
+ "actualizado": "2026-12-16",
  "ediciones": [
+  {
+   "numero": 41,
+   "fecha": "2026-12-16",
+   "etiqueta": "mié 16 dic 2026",
+   "pdf": "ediciones/2026-12-16.pdf",
+   "portada": "portadas/2026-12-16.jpg"
+  },
   {
    "numero": 40,
    "fecha": "2026-12-15",
